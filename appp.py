@@ -31,7 +31,7 @@ if not st.session_state.logged_in:
 # -------------------------------
 if st.session_state.logged_in:
     # Load and clean dataset
-    books = pd.read_csv(r"C:\Users\Dhammadip\Desktop\book_recommender\books.csv")
+    books = pd.read_csv("books.csv")
     books.drop_duplicates(inplace=True)
     books.dropna(subset=['title', 'authors', 'small_image_url'], inplace=True)
     books.reset_index(drop=True, inplace=True)
@@ -64,4 +64,5 @@ if st.session_state.logged_in:
         for idx, row in recommendations.iterrows():
             st.text(row['title'])
             st.text(f"Author: {row['authors']}")
+
             st.image(row['small_image_url'], width=150)
